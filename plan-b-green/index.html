@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>カームの家 北畠 | 緑基調デザイン案（案B）</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- ===== [1] ヘッダー ===== -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand-logo">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-stack">
+          <strong id="brand-name">カームの家 北畠</strong>
+          <small id="brand-en">CALM KITABATAKE</small>
+        </span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="メインナビゲーション">
+        <a href="#about" class="nav-link"><span>ABOUT</span>施設について</a>
+        <a href="#features" class="nav-link"><span>FEATURES</span>3つの特徴</a>
+        <a href="#facility" class="nav-link"><span>FACILITY</span>施設概要</a>
+        <a href="#news" class="nav-link"><span>NEWS</span>お知らせ</a>
+        <a href="#contact" class="nav-cta">見学・お問い合わせ</a>
+      </nav>
+
+      <button
+        type="button"
+        class="menu-toggle"
+        id="menu-toggle"
+        aria-label="メニューを開く"
+        aria-expanded="false"
+        aria-controls="site-nav"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== [2] ヒーロー（MT-D参考：大胆なタイポグラフィ×緑の抜け感） ===== -->
+    <section class="hero-section">
+      <div class="container hero-layout">
+        <div class="hero-copy">
+          <p class="hero-en-tag" id="hero-en-tag"></p>
+          <h1 class="hero-title" id="hero-title"></h1>
+          <p class="hero-subtitle" id="hero-subtitle"></p>
+          <div class="hero-actions">
+            <a href="#contact" class="btn btn-primary" id="hero-primary-cta">見学・お問い合わせ →</a>
+            <a href="#about" class="btn btn-outline" id="hero-secondary-cta">施設について見る</a>
+          </div>
+        </div>
+
+        <figure class="hero-media">
+          <img
+            src="images/hero-green.jpg"
+            alt="緑豊かな庭を望む古民家縁側のイメージ"
+            class="hero-img"
+          />
+          <figcaption class="hero-caption" id="hero-photo-caption"></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- マーキー帯（MT-D参考のアクセントリボン） -->
+    <div class="marquee-band" aria-hidden="true">
+      <div class="marquee-track">
+        <span>CALM KITABATAKE</span><span>•</span>
+        <span>HOME-LIKE DAY SERVICE</span><span>•</span>
+        <span>ABENO OSAKA</span><span>•</span>
+        <span>CAPACITY 10</span><span>•</span>
+        <span>CALM KITABATAKE</span><span>•</span>
+        <span>HOME-LIKE DAY SERVICE</span><span>•</span>
+        <span>ABENO OSAKA</span><span>•</span>
+        <span>CAPACITY 10</span><span>•</span>
+      </div>
+    </div>
+
+    <!-- ===== [3] 施設について（WHAT WE DO / ABOUT） ===== -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="split-header">
+          <div>
+            <span class="en-label">WHAT WE DO</span>
+            <h2 class="section-title" id="about-title"></h2>
+          </div>
+          <p class="section-lead" id="about-lead"></p>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-body" id="about-body"></div>
+          <div class="kpi-strip" id="about-stats"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== [4] 3つの特徴（FILE. 01〜03 スタイル） ===== -->
+    <section class="section section-tint" id="features">
+      <div class="container">
+        <div class="split-header">
+          <div>
+            <span class="en-label">FEATURES</span>
+            <h2 class="section-title" id="features-title"></h2>
+          </div>
+          <p class="section-lead" id="features-lead"></p>
+        </div>
+        <div class="file-grid" id="features-grid"></div>
+      </div>
+    </section>
+
+    <!-- ===== [5] 施設概要・アクセス ===== -->
+    <section class="section" id="facility">
+      <div class="container">
+        <div class="split-header">
+          <div>
+            <span class="en-label">FACILITY INFO</span>
+            <h2 class="section-title" id="facility-title"></h2>
+          </div>
+          <p class="section-lead" id="facility-lead"></p>
+        </div>
+        <div class="info-panel">
+          <dl class="info-list" id="facility-table"></dl>
+          <p class="info-source" id="facility-source"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== [6] お知らせ ===== -->
+    <section class="section section-tint" id="news">
+      <div class="container">
+        <div class="news-header">
+          <div>
+            <span class="en-label">NEWS</span>
+            <h2 class="section-title" id="news-title"></h2>
+          </div>
+          <div class="filter-tabs" id="news-filters" role="tablist" aria-label="お知らせカテゴリー"></div>
+        </div>
+        <div class="news-list" id="news-list"></div>
+      </div>
+    </section>
+
+    <!-- ===== [7] 見学・お問い合わせ ===== -->
+    <section class="section section-dark" id="contact">
+      <div class="container contact-layout">
+        <div class="contact-intro">
+          <span class="en-label en-label-light">CONTACT / ENTRY</span>
+          <h2 class="section-title title-light" id="contact-title"></h2>
+          <p class="lead-light" id="contact-lead"></p>
+
+          <div class="tel-box">
+            <span class="tel-label">お電話でのご相談・見学予約</span>
+            <a href="tel:06-6105-1590" class="tel-number" id="contact-phone">06-6105-1590</a>
+            <span class="tel-hours" id="contact-hours"></span>
+          </div>
+        </div>
+
+        <form class="contact-form" id="contact-form" novalidate>
+          <div class="form-group">
+            <label for="input-name">お名前 <span class="req">必須</span></label>
+            <input type="text" id="input-name" name="name" placeholder="例：山田 太郎" required />
+            <p class="field-error" id="error-name"></p>
+          </div>
+
+          <div class="form-group">
+            <label for="input-email">メールアドレス <span class="req">必須</span></label>
+            <input type="email" id="input-email" name="email" placeholder="example@email.com" required />
+            <p class="field-error" id="error-email"></p>
+          </div>
+
+          <div class="form-group">
+            <label for="input-message">お問い合わせ内容 <span class="req">必須</span></label>
+            <textarea id="input-message" name="message" rows="4" placeholder="見学希望やご利用相談などをご記入ください。" required></textarea>
+            <p class="field-error" id="error-message"></p>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full">内容を送信（プレビュー確認）</button>
+          <p class="form-note" id="contact-note"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== [8] フッター ===== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy" id="footer-copy"></p>
+      <a href="#top" class="back-top">PAGE TOP ↑</a>
+    </div>
+  </footer>
+
+  <!-- お知らせ詳細モーダル -->
+  <div class="modal-backdrop" id="news-modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-head">
+        <div class="modal-meta">
+          <span class="news-date" id="modal-date"></span>
+          <span class="news-badge" id="modal-category"></span>
+        </div>
+        <button type="button" class="modal-close" id="modal-close" aria-label="閉じる">×</button>
+      </div>
+      <h3 class="modal-title" id="modal-title"></h3>
+      <p class="modal-body" id="modal-body"></p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
