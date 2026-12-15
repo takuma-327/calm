@@ -1,0 +1,827 @@
+/* =========================================================
+   案C：暖かみのある平屋・ストーリー調（ひらやすみ杉並特設サイト参考）
+   クリーム・ハニーイエロー・テラコッタ・やさしい木目トーン
+   ========================================================= */
+:root {
+  --cream: #fdf8ef;
+  --cream-deep: #f6ebd8;
+  --honey: #f5b942;
+  --honey-soft: #fef3c7;
+  --terracotta: #c85a32;
+  --terracotta-dark: #a64422;
+  --olive: #5e7246;
+  --ink: #312923;
+  --muted: #6b5e54;
+  --border: #e7d8c3;
+  --surface: #ffffff;
+
+  --font-sans: "Inter", "Hiragino Maru Gothic ProN", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  --max-width: 1080px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--ink);
+  background: var(--cream);
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+button,
+input,
+textarea {
+  font-family: inherit;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.container-mid {
+  max-width: 860px;
+}
+
+.container-narrow {
+  max-width: 680px;
+}
+
+/* --- ヘッダー --- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(253, 248, 239, 0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 2px solid var(--border);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 72px;
+  gap: 14px;
+}
+
+.brand-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.brand-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--honey);
+  border: 2px solid var(--ink);
+  color: var(--ink);
+  font-weight: 800;
+  font-size: 1rem;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.brand-text strong {
+  font-size: 1.04rem;
+  font-weight: 800;
+}
+
+.brand-text small {
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.nav-link {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.nav-link:hover {
+  color: var(--terracotta);
+}
+
+.nav-pill {
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: var(--terracotta);
+  color: #ffffff;
+  font-size: 0.88rem;
+  font-weight: 700;
+  border: 2px solid var(--ink);
+  box-shadow: 0 3px 0 var(--ink);
+  white-space: nowrap;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.nav-pill:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 0 var(--ink);
+}
+
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 42px;
+  height: 42px;
+  padding: 9px;
+  border-radius: 12px;
+  border: 2px solid var(--ink);
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.menu-toggle span {
+  display: block;
+  height: 2px;
+  background: var(--ink);
+  border-radius: 2px;
+}
+
+/* --- ヒーロー --- */
+.hero-section {
+  padding: 40px 0 60px;
+}
+
+.hero-card {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  gap: 32px;
+  align-items: center;
+  padding: 36px;
+  border-radius: 28px;
+  background: var(--surface);
+  border: 2px solid var(--ink);
+  box-shadow: 6px 6px 0 var(--honey);
+}
+
+.stamp-badge {
+  display: inline-block;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: var(--honey-soft);
+  border: 1.5px solid var(--ink);
+  color: var(--ink);
+  font-size: 0.78rem;
+  font-weight: 800;
+  margin-bottom: 16px;
+}
+
+.hero-title {
+  margin: 0 0 16px;
+  font-size: clamp(1.6rem, 2.75vw, 2.1rem);
+  font-weight: 900;
+  line-height: 1.38;
+  color: var(--ink);
+}
+
+.hero-subtitle {
+  margin: 0 0 26px;
+  color: var(--muted);
+  font-size: 0.96rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 22px;
+  border-radius: 999px;
+  font-size: 0.92rem;
+  font-weight: 800;
+  border: 2px solid var(--ink);
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.btn-warm {
+  background: var(--terracotta);
+  color: #ffffff;
+  box-shadow: 0 3px 0 var(--ink);
+}
+
+.btn-warm:hover {
+  background: var(--terracotta-dark);
+  transform: translateY(-1px);
+}
+
+.btn-cream {
+  background: var(--cream);
+  color: var(--ink);
+  box-shadow: 0 3px 0 var(--ink);
+}
+
+.btn-cream:hover {
+  background: var(--honey-soft);
+  transform: translateY(-1px);
+}
+
+.btn-full {
+  width: 100%;
+}
+
+.hero-illust-wrap {
+  margin: 0;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 2px solid var(--ink);
+  background: var(--cream);
+}
+
+.hero-illust {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.hero-caption {
+  padding: 9px 14px;
+  font-size: 0.76rem;
+  color: var(--muted);
+  border-top: 1.5px solid var(--border);
+  background: var(--cream);
+}
+
+/* --- 共通セクション --- */
+.section {
+  padding: 64px 0;
+}
+
+.section-paper {
+  background: var(--cream-deep);
+  border-top: 2px dashed var(--border);
+  border-bottom: 2px dashed var(--border);
+}
+
+.section-head-center {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 36px;
+}
+
+.chapter-pill {
+  display: inline-block;
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: var(--honey);
+  border: 1.5px solid var(--ink);
+  color: var(--ink);
+  font-size: 0.74rem;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  margin-bottom: 10px;
+}
+
+.section-title {
+  margin: 0 0 10px;
+  font-size: clamp(1.45rem, 2.7vw, 2rem);
+  font-weight: 900;
+  line-height: 1.38;
+}
+
+.section-lead {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* --- About ストーリーボックス --- */
+.story-box {
+  background: var(--surface);
+  border: 2px solid var(--ink);
+  border-radius: 24px;
+  padding: 32px;
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 28px;
+  align-items: center;
+}
+
+.story-paragraphs p {
+  margin: 0 0 16px;
+  color: var(--muted);
+  font-size: 0.97rem;
+}
+
+.story-paragraphs p:last-child {
+  margin-bottom: 0;
+}
+
+.bubble-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.bubble-card {
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: var(--cream);
+  border: 2px solid var(--border);
+}
+
+.bubble-val {
+  display: block;
+  font-size: 1.3rem;
+  font-weight: 900;
+  color: var(--terracotta);
+}
+
+.bubble-lbl {
+  display: block;
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+/* --- POINT 01-03 カード --- */
+.point-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.point-card {
+  background: var(--surface);
+  border: 2px solid var(--ink);
+  border-radius: 22px;
+  padding: 24px;
+  box-shadow: 4px 4px 0 var(--border);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.point-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 6px 6px 0 var(--honey);
+}
+
+.point-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.point-num {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--terracotta);
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+}
+
+.point-tag {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--olive);
+  background: #edf3e5;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.point-card h3 {
+  margin: 0 0 8px;
+  font-size: 1.08rem;
+  line-height: 1.4;
+}
+
+.point-card p {
+  margin: 0;
+  font-size: 0.91rem;
+  color: var(--muted);
+}
+
+/* --- 施設案内（ノート風カード） --- */
+.notebook-card {
+  background: var(--surface);
+  border: 2px solid var(--ink);
+  border-radius: 24px;
+  padding: 26px 30px;
+  box-shadow: 5px 5px 0 var(--cream-deep);
+}
+
+.notebook-list {
+  margin: 0;
+}
+
+.notebook-row {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1.5px dashed var(--border);
+}
+
+.notebook-row:last-child {
+  border-bottom: none;
+}
+
+.notebook-row dt {
+  font-weight: 800;
+  font-size: 0.92rem;
+  color: var(--ink);
+}
+
+.notebook-row dd {
+  margin: 0;
+  font-size: 0.94rem;
+  color: var(--muted);
+}
+
+.notebook-row dd a {
+  color: var(--terracotta);
+  font-weight: 800;
+  text-decoration: underline;
+}
+
+.notebook-source {
+  margin: 16px 0 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.notebook-source a {
+  color: var(--terracotta);
+  text-decoration: underline;
+}
+
+/* --- お便り・お知らせ --- */
+.news-top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.filter-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filter-tab {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1.5px solid var(--ink);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.filter-tab.is-active {
+  background: var(--honey);
+}
+
+.news-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.news-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  width: 100%;
+  text-align: left;
+  padding: 18px 22px;
+  border-radius: 18px;
+  background: var(--surface);
+  border: 2px solid var(--ink);
+  cursor: pointer;
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+
+.news-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 4px 4px 0 var(--honey);
+}
+
+.news-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+
+.news-date {
+  font-size: 0.82rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.news-badge {
+  font-size: 0.74rem;
+  font-weight: 800;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--honey-soft);
+  color: var(--ink);
+}
+
+.news-item-title {
+  font-size: 0.97rem;
+  font-weight: 700;
+}
+
+.news-arrow {
+  color: var(--terracotta);
+  font-weight: 900;
+}
+
+/* --- 電話 & フォーム --- */
+.warm-phone-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 4px;
+  padding: 22px;
+  margin-bottom: 22px;
+  border-radius: 22px;
+  background: var(--honey-soft);
+  border: 2px solid var(--ink);
+}
+
+.phone-tag {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--terracotta);
+}
+
+.phone-big {
+  font-size: 1.7rem;
+  font-weight: 900;
+  color: var(--ink);
+  letter-spacing: 0.03em;
+}
+
+.phone-sub {
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+.contact-form {
+  padding: 28px;
+  border-radius: 24px;
+  background: var(--surface);
+  border: 2px solid var(--ink);
+}
+
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-group label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+
+.req {
+  font-size: 0.7rem;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  background: var(--cream);
+  font-size: 0.94rem;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--terracotta);
+  background: #ffffff;
+}
+
+.field-error {
+  margin: 4px 0 0;
+  font-size: 0.8rem;
+  color: #dc2626;
+  min-height: 1.1em;
+}
+
+.form-note {
+  margin: 12px 0 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* --- フッター・モーダル・トースト --- */
+.site-footer {
+  padding: 26px 0;
+  background: var(--ink);
+  color: var(--cream);
+}
+
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.footer-copy {
+  margin: 0;
+  font-size: 0.84rem;
+}
+
+.back-top {
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: var(--honey);
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(49, 41, 35, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-backdrop[hidden] {
+  display: none;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 540px;
+  background: var(--surface);
+  border: 2px solid var(--ink);
+  border-radius: 22px;
+  padding: 24px;
+}
+
+.modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.modal-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.modal-close {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1.5px solid var(--ink);
+  background: var(--cream);
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.modal-title {
+  margin: 0 0 12px;
+  font-size: 1.16rem;
+}
+
+.modal-body {
+  margin: 0;
+  color: var(--muted);
+  white-space: pre-line;
+}
+
+.toast {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 70;
+  padding: 14px 18px;
+  border-radius: 14px;
+  background: var(--ink);
+  color: #ffffff;
+  font-size: 0.9rem;
+  border: 2px solid var(--honey);
+}
+
+/* --- レスポンシブ --- */
+@media (max-width: 880px) {
+  .hero-card,
+  .story-box,
+  .point-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-card {
+    padding: 24px;
+  }
+
+  .section {
+    padding: 48px 0;
+  }
+}
+
+@media (max-width: 720px) {
+  .menu-toggle {
+    display: inline-flex;
+  }
+
+  .site-nav {
+    position: absolute;
+    top: 72px;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    padding: 16px 20px 20px;
+    background: var(--cream);
+    border-bottom: 2px solid var(--ink);
+    display: none;
+  }
+
+  .site-nav.is-open {
+    display: flex;
+  }
+
+  .nav-link {
+    padding: 8px 6px;
+  }
+
+  .nav-pill {
+    text-align: center;
+  }
+
+  .notebook-row {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+}
