@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>calm | 老人ホーム・介護施設向け 100%現地調理の給食委託</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- 背景Canvas（湯気・木漏れ日・波紋） -->
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+
+  <!-- ===== [1] ヘッダー ===== -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand-logo">
+        <span class="brand-mark" id="brand-mark">C</span>
+        <span class="brand-stack">
+          <strong id="brand-name">calm</strong>
+          <small id="brand-sub"></small>
+        </span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="メインナビゲーション">
+        <a href="#strengths" class="nav-link"><span>STRENGTH</span>私たちの強み</a>
+        <a href="#meals" class="nav-link"><span>MEALS</span>対応食形態</a>
+        <a href="#flow" class="nav-link"><span>FLOW</span>導入の流れ</a>
+        <a href="#recruit" class="nav-link"><span>RECRUIT</span>求人情報</a>
+        <a href="#company" class="nav-link"><span>COMPANY</span>会社概要</a>
+        <a href="#contact" class="nav-cta magnetic-btn"><span>お問い合わせ</span></a>
+      </nav>
+
+      <button
+        type="button"
+        class="menu-toggle"
+        id="menu-toggle"
+        aria-label="メニューを開く"
+        aria-expanded="false"
+        aria-controls="site-nav"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== [2] ヒーロー（トップメインビジュアル） ===== -->
+    <section class="hero-section">
+      <div class="container hero-layout">
+        <div class="hero-copy">
+          <span class="hero-badge" id="hero-badge"></span>
+          <h1 class="hero-title" id="hero-title"></h1>
+          <p class="hero-subtitle" id="hero-subtitle"></p>
+          <div class="hero-actions">
+            <a href="#contact" class="btn btn-primary magnetic-btn"><span id="hero-primary-cta">給食委託のご相談・お見積り →</span></a>
+            <a href="#meals" class="btn btn-outline magnetic-btn"><span id="hero-secondary-cta">対応食形態を見る</span></a>
+          </div>
+        </div>
+
+        <figure class="hero-media tilt-card">
+          <img
+            src="images/hero-meal.jpeg"
+            alt="100%現地調理で提供する温かい介護食のイメージ"
+            class="hero-img"
+          />
+          <figcaption class="hero-caption" id="hero-photo-caption"></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===== [3] 100%現地調理へのこだわり（About / Kitchen） ===== -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="split-header">
+          <div>
+            <span class="en-label">100% ON-SITE COOKING</span>
+            <h2 class="section-title" id="about-title"></h2>
+          </div>
+          <p class="section-lead" id="about-lead"></p>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-left">
+            <figure class="kitchen-media tilt-card">
+              <img
+                src="images/kitchen-cook.jpg"
+                alt="清潔な施設厨房での現地調理イメージ"
+                class="kitchen-img"
+              />
+              <figcaption class="hero-caption" id="kitchen-photo-caption"></figcaption>
+            </figure>
+            <div class="about-body" id="about-body"></div>
+          </div>
+          <div class="kpi-strip" id="about-points"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== [4] 選ばれる理由・強み（Strengths） ===== -->
+    <section class="section section-tint" id="strengths">
+      <div class="container">
+        <div class="split-header">
+          <div>
+            <span class="en-label">STRENGTHS</span>
+            <h2 class="section-title" id="strengths-title"></h2>
+          </div>
+          <p class="section-lead" id="strengths-lead"></p>
+        </div>
+        <div class="card-grid" id="strengths-grid"></div>
+      </div>
+    </section>
+
+    <!-- ===== [5] 対応食形態（Meals & 一汁三菜お膳インタラクティブ解説） ===== -->
+    <section class="section" id="meals">
+      <div class="container">
+        <div class="split-header">
+          <div>
+            <span class="en-label">MEAL SUPPORT</span>
+            <h2 class="section-title" id="meals-title"></h2>
+          </div>
+          <p class="section-lead" id="meals-lead"></p>
+        </div>
+
+        <div class="meal-tabs" id="meal-tabs" role="tablist" aria-label="食形態カテゴリー"></div>
+        <div class="meal-detail-card" id="meal-detail-card"></div>
+
+        <!-- 一汁三菜 お膳インタラクティブ解説 -->
+        <div class="ozen-showcase" id="ozen-showcase">
+          <div class="ozen-header">
+            <span class="ozen-kicker">INTERACTIVE MENU GUIDE</span>
+            <h3>一汁三菜のお膳で見る「現地調理・食形態の工夫」</h3>
+            <p>お膳の器にカーソルを合わせる（またはタップする）と、選択中の食形態に合わせた調理のこだわりが表示されます。</p>
+          </div>
+
+          <div class="ozen-stage">
+            <div class="ozen-tray" role="group" aria-label="一汁三菜のお膳配置">
+              <!-- 奥の段：副菜1（左）・主菜（右） -->
+              <div class="ozen-row ozen-row-back">
+                <button type="button" class="dish-item dish-side1" data-dish="side1">
+                  <span class="dish-steam" aria-hidden="true"></span>
+                  <span class="dish-plate dish-plate-small">
+                    <span class="dish-icon">🥬</span>
+                    <strong>副菜（小鉢）</strong>
+                    <small>季節の和え物・お浸し</small>
+                  </span>
+                </button>
+
+                <button type="button" class="dish-item dish-main is-selected" data-dish="main">
+                  <span class="dish-steam" aria-hidden="true"></span>
+                  <span class="dish-plate dish-plate-main">
+                    <span class="dish-icon">🐟</span>
+                    <strong>主菜（メイン）</strong>
+                    <small>魚の煮付け・やわらか肉料理</small>
+                  </span>
+                </button>
+              </div>
+
+              <!-- 中央：副菜2（小皿） -->
+              <div class="ozen-row ozen-row-mid">
+                <button type="button" class="dish-item dish-side2" data-dish="side2">
+                  <span class="dish-plate dish-plate-mini">
+                    <span class="dish-icon">🥕</span>
+                    <strong>副菜（小皿）</strong>
+                    <small>煮物・香の物</small>
+                  </span>
+                </button>
+              </div>
+
+              <!-- 手前の段：ご飯（左）・汁物（右） -->
+              <div class="ozen-row ozen-row-front">
+                <button type="button" class="dish-item dish-rice" data-dish="rice">
+                  <span class="dish-steam" aria-hidden="true"></span>
+                  <span class="dish-plate dish-plate-bowl">
+                    <span class="dish-icon">🍚</span>
+                    <strong>主食（ご飯・お粥）</strong>
+                    <small>炊きたてご飯・全粥・ミキサー粥</small>
+                  </span>
+                </button>
+
+                <button type="button" class="dish-item dish-soup" data-dish="soup">
+                  <span class="dish-steam" aria-hidden="true"></span>
+                  <span class="dish-plate dish-plate-soup">
+                    <span class="dish-icon">🍲</span>
+                    <strong>汁物（お味噌汁・すまし汁）</strong>
+                    <small>現地でとる一番出汁</small>
+                  </span>
+                </button>
+              </div>
+            </div>
+
+            <!-- 解説パネル -->
+            <div class="ozen-inspector" id="ozen-inspector" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <p class="meal-notice" id="meal-notice"></p>
+      </div>
+    </section>
+
+    <!-- ===== [6] 導入までの流れ（Flow） ===== -->
+    <section class="section section-tint" id="flow">
+      <div class="container">
+        <div class="split-header">
+          <div>
+            <span class="en-label">FLOW</span>
+            <h2 class="section-title" id="flow-title"></h2>
+          </div>
+          <p class="section-lead" id="flow-lead"></p>
+        </div>
+        <div class="flow-grid" id="flow-grid"></div>
+      </div>
+    </section>
+
+    <!-- ===== [7] 求人情報（Recruit） ===== -->
+    <section class="section" id="recruit">
+      <div class="container">
+        <div class="split-header">
+          <div>
+            <span class="en-label">RECRUIT</span>
+            <h2 class="section-title" id="recruit-title"></h2>
+          </div>
+          <p class="section-lead" id="recruit-lead"></p>
+        </div>
+
+        <div class="recruit-panel">
+          <div class="recruit-copy">
+            <span class="recruit-badge" id="recruit-badge"></span>
+            <h3 id="recruit-headline"></h3>
+            <p id="recruit-description"></p>
+            <div class="recruit-actions">
+              <button type="button" class="btn btn-primary magnetic-btn" id="recruit-apply-btn"><span>応募・求人の相談をする →</span></button>
+            </div>
+          </div>
+          <dl class="recruit-list" id="recruit-table"></dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== [8] 会社概要（Company） ===== -->
+    <section class="section section-tint" id="company">
+      <div class="container">
+        <div class="split-header">
+          <div>
+            <span class="en-label">COMPANY</span>
+            <h2 class="section-title" id="company-title"></h2>
+          </div>
+          <p class="section-lead" id="company-lead"></p>
+        </div>
+        <div class="info-panel">
+          <dl class="info-list" id="company-table"></dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== [9] お問い合わせ（Contact） ===== -->
+    <section class="section section-dark" id="contact">
+      <div class="container contact-simple">
+        <div class="contact-simple-head">
+          <span class="en-label en-label-light">CONTACT</span>
+          <h2 class="section-title title-light" id="contact-title"></h2>
+          <p class="lead-light" id="contact-lead"></p>
+        </div>
+
+        <div class="tel-box tel-box-center">
+          <span class="tel-label">お電話でのお問い合わせ・求人ご応募</span>
+          <a href="tel:06-6752-1918" class="tel-number tel-number-lg" id="contact-phone">06-6752-1918</a>
+          <span class="tel-hours" id="contact-hours"></span>
+        </div>
+
+        <p class="contact-simple-note" id="contact-note"></p>
+      </div>
+    </section>
+  <!-- ===== [10] フッター ===== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy" id="footer-copy"></p>
+      <a href="#top" class="back-top">PAGE TOP ↑</a>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
