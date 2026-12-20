@@ -1321,3 +1321,9 @@
   width: auto;
   display: block;
 }
+/* スマホ表示だけロゴを少し調整 */
+@media (max-width: 720px) {
+  .brand-logo-img {
+    height: 60px;
+  }
+}
