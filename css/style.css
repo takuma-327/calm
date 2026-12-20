@@ -1340,4 +1340,24 @@
   display: block;
   filter: brightness(0) invert(1);
 }
+/* フッター：H&SKYを彷彿とさせる淡い暖色系で、ロゴの元の色を活かす */
+.site-footer {
+  background: #f6efe2; /* やさしいクリームベージュ（もっとオレンジ寄りなら #f7ece0、黄色寄りなら #f8f3dc） */
+  color: #3d3326;
+  border-top: 2px solid #e5b869; /* 上のラインだけさりげなくH&SKY寄りの山吹・オレンジ系 */
+}
+
+.back-top {
+  color: #14532d;
+}
+
+.back-top:hover {
+  color: #d97706; /* マウスを乗せた時だけほんのりオレンジに */
+}
+
+.footer-logo-img {
+  height: 54px;
+  width: auto;
+  display: block;
+  filter: none; /* 白抜きを解除して元の色を表示 */
 }
