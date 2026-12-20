@@ -1326,7 +1326,9 @@
   .brand-logo-img {
     height: 60px;
   }
-   /* フッターのロゴ配置・白抜き調整 */
+}
+
+/* フッターのロゴ配置 */
 .footer-brand {
   display: flex;
   flex-direction: column;
