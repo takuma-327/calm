@@ -1326,4 +1326,18 @@
   .brand-logo-img {
     height: 60px;
   }
+   /* フッターのロゴ配置・白抜き調整 */
+.footer-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+.footer-logo-img {
+  height: 54px;
+  width: auto;
+  display: block;
+  filter: brightness(0) invert(1);
+}
 }
