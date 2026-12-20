@@ -1334,12 +1334,6 @@
   align-items: flex-start;
 }
 
-.footer-logo-img {
-  height: 54px;
-  width: auto;
-  display: block;
-  filter: brightness(0) invert(1);
-}
 /* フッター：H&SKYを彷彿とさせる淡い暖色系で、ロゴの元の色を活かす */
 .site-footer {
   background: #f6efe2; /* やさしいクリームベージュ（もっとオレンジ寄りなら #f7ece0、黄色寄りなら #f8f3dc） */
