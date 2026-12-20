@@ -1315,3 +1315,9 @@
   font-size: 0.86rem;
   color: #bbf7d0;
 }
+/* ヘッダーのロゴサイズ */
+.brand-logo-img {
+  height: 38px;
+  width: auto;
+  display: block;
+}
